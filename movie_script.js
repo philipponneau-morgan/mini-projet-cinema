@@ -20,6 +20,7 @@ async function recupererInfosFilm(id) {
     detailsFilm["genre"] = data.Genre;
     detailsFilm["realisateur"] = data.Director;
     detailsFilm["acteurs"] = data.Actors;
+    detailsFilm["notes"] = data.Ratings || [];
     detailsFilm["resume"] = data.Plot;
 
     return detailsFilm;
@@ -41,6 +42,25 @@ function integrer_details(infos) {
     const equipe = document.createElement("p");
     equipe.textContent = `Réalisateur : ${infos["realisateur"]} | Acteurs : ${infos["acteurs"]}`;
 
+    const blocNotes = document.createElement("div");
+    const titreNotes = document.createElement("h3");
+    titreNotes.textContent = "Notes obtenues :";
+    blocNotes.appendChild(titreNotes);
+
+    const listeNotes = document.createElement("ul");
+    if (infos["notes"].length > 0) {
+        for (let i = 0; i < infos["notes"].length; i++) {
+            const li = document.createElement("li");
+            li.textContent = `${infos["notes"][i].Source} : ${infos["notes"][i].Value}`;
+            listeNotes.appendChild(li);
+        }
+    } else {
+        const li = document.createElement("li");
+        li.textContent = "Aucune note disponible.";
+        listeNotes.appendChild(li);
+    }
+    blocNotes.appendChild(listeNotes);
+
     const resume = document.createElement("p");
     resume.textContent = infos["resume"];
 
@@ -48,6 +68,7 @@ function integrer_details(infos) {
     conteneurFilm.appendChild(image);
     conteneurFilm.appendChild(date_duree);
     conteneurFilm.appendChild(equipe);
+    conteneurFilm.appendChild(blocNotes);
     conteneurFilm.appendChild(resume);
 }
 
