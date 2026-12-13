@@ -7,12 +7,18 @@
 </head>
 <body>
     <h1>You might want to know if your favorite film is in our base. Let's check it out !</h1>
+    <h2><a href="index.html">Go Back to Home Page</a></h2>
+    <!-- Bouton de bascule Films/Séries : type="button" évite de recharger la page et aria-pressed="true" mémorise l'état actif -->
     <button id="toggle_btn" type="button" aria-pressed="true">Films</button>
+    <!-- Champ de saisie où l'utilisateur tape le nom du film ou de la série recherchée -->
     <input type="text" id="input_field" name="film_input" placeholder="Type the name of a film">
     
+    <!-- Boîte vide dans laquelle le js va insérer la liste des résultats en temps réel -->
     <div id="search_result_paragraph"></div>
+    <!-- Bouton caché au départ display: none qui s'affiche uniquement s'il existe d'autres pages de résultats -->
     <button id="load_more_btn" type="button" style="display: none;">Charger plus de résultats</button>
 
+    <!-- Relie le script de recherche en mode module pour importer les fonctions de script.js -->
     <script src="search_script.js" type="module"></script>
 </body>
 </html>
