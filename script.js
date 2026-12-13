@@ -66,17 +66,23 @@ export function integrer_films(dico_films, dico_resume, ulElement) {
 
         const titre_element = document.createElement("h3");
         titre_element.textContent = dico_films[id].titre;
+        nouveau_film.appendChild(titre_element);
 
-        const image_film = document.createElement("img");
-        image_film.setAttribute("alt", `Image du film ${dico_films[id].titre}`);
-        image_film.setAttribute("src", dico_films[id].poster);
+        if (dico_films[id].poster && dico_films[id].poster !== "N/A") {
+            const image_film = document.createElement("img");
+            image_film.setAttribute("alt", `Image du film ${dico_films[id].titre}`);
+            image_film.setAttribute("src", dico_films[id].poster);
+
+            image_film.onerror = function() {
+                this.style.display = "none";
+            };
+
+            nouveau_film.appendChild(image_film);
+        }
 
         const lien_film = document.createElement("a");
         lien_film.href = `movie.html?id=${id}`;
         lien_film.textContent = "En savoir plus";
-
-        nouveau_film.appendChild(titre_element);
-        nouveau_film.appendChild(image_film);
         nouveau_film.appendChild(lien_film);
 
         if (dico_resume) {

@@ -31,10 +31,19 @@ const conteneurFilm = document.getElementById("details_film");
 function integrer_details(infos) {
     const titre = document.createElement("h1");
     titre.textContent = infos["titre"];
+    conteneurFilm.appendChild(titre);
 
-    const image = document.createElement("img");
-    image.setAttribute("src", infos["image"]);
-    image.setAttribute("alt", `Affiche de ${infos["titre"]}`);
+    if (infos["image"] && infos["image"] !== "N/A") {
+        const image = document.createElement("img");
+        image.setAttribute("src", infos["image"]);
+        image.setAttribute("alt", `Affiche de ${infos["titre"]}`);
+
+        image.onerror = function() {
+            this.style.display = "none";
+        };
+
+        conteneurFilm.appendChild(image);
+    }
 
     const date_duree = document.createElement("p");
     date_duree.textContent = `Sortie : ${infos["date"]} | Durée : ${infos["duree"]} | Genre : ${infos["genre"]}`;
@@ -64,8 +73,6 @@ function integrer_details(infos) {
     const resume = document.createElement("p");
     resume.textContent = infos["resume"];
 
-    conteneurFilm.appendChild(titre);
-    conteneurFilm.appendChild(image);
     conteneurFilm.appendChild(date_duree);
     conteneurFilm.appendChild(equipe);
     conteneurFilm.appendChild(blocNotes);
