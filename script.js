@@ -1,11 +1,16 @@
-export async function recupererFilm(nom, type, page = 1) {
+export async function recupererFilm(nom, type, page = 1, annee = null) {
     let films = {};
 
     if (!nom || !type) {
         throw new Error("Erreur : nom ou type manquant.");
     }
 
-    const film = await fetch(`https://www.omdbapi.com/?apikey=f0d71fe6&s=${encodeURIComponent(nom.trim().toLowerCase())}&type=${type.toLowerCase()}&page=${page}`);
+    let url = `https://www.omdbapi.com/?apikey=f0d71fe6&s=${encodeURIComponent(nom.trim().toLowerCase())}&type=${type.toLowerCase()}&page=${page}`;
+    if (annee) {
+        url += `&y=${annee}`;
+    }
+
+    const film = await fetch(url);
     if (!film.ok) throw new Error("Erreur HTTP " + film.status);
     const data = await film.json();
 
@@ -36,6 +41,15 @@ export async function recupererResume(dico_films) {
 
         if (dataOmdb.Plot && dataOmdb.Plot !== "N/A") {
             dictionnaire_resume[id] = dataOmdb.Plot;
+        } else {
+            let responseTmdb = await fetch(`https://api.themoviedb.org/3/find/${id}?api_key=ff983cf00b282d2be0f5d16c9d67365a&external_source=imdb_id&language=en`);
+            let resumeFilm = await responseTmdb.json();
+
+            if (resumeFilm["movie_results"] && resumeFilm["movie_results"].length > 0) {
+                dictionnaire_resume[id] = resumeFilm["movie_results"][0]["overview"];
+            } else if (resumeFilm["tv_results"] && resumeFilm["tv_results"].length > 0) {
+                dictionnaire_resume[id] = resumeFilm["tv_results"][0]["overview"];
+            }
         }
     }
 
@@ -43,7 +57,11 @@ export async function recupererResume(dico_films) {
 }
 
 export function integrer_films(dico_films, dico_resume, ulElement) {
-    for (let id of Object.keys(dico_films)) {
+    const idsTries = Object.keys(dico_films).sort((a, b) => {
+        return dico_films[a].titre.localeCompare(dico_films[b].titre);
+    });
+
+    for (let id of idsTries) {
         const nouveau_film = document.createElement("li");
 
         const titre_element = document.createElement("h3");
@@ -96,4 +114,19 @@ if (IntroductionParagraph) {
     }
 
     lancerAffichage();
+
+    const load2024Btn = document.getElementById("load_2024_btn");
+    let page2024 = 1;
+
+    load2024Btn.addEventListener("click", async function() {
+        const res2024 = await recupererFilm("the", "movie", page2024, 2024);
+        const resumes2024 = await recupererResume(res2024.films);
+
+        integrer_films(res2024.films, resumes2024, ul);
+
+        page2024++;
+        if ((page2024 - 1) * 10 >= res2024.totalResults) {
+            load2024Btn.style.display = "none";
+        }
+    });
 }
