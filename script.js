@@ -177,7 +177,7 @@ if (IntroductionParagraph) {
     // Écoute le clic sur le bouton des films de 2024
     load2024Btn.addEventListener("click", async function() {
         // omdb exige un mot-clé avec "&s=" même avec un filtre d'année, d'où l'utilisation du mot courant "the"
-        const res2024 = await recupererFilm("the", "movie", page2024, 2024);
+        const res2024 = await recupererFilm("night", "movie", page2024, 2024);
         // Récupère les résumés des nouveaux films de 2024 trouvés
         const resumes2024 = await recupererResume(res2024.films);
 
