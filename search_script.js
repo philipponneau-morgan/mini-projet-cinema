@@ -3,26 +3,45 @@ import { recupererFilm, integrer_films } from "./script.js";
 const search_result_paragraph = document.getElementById("search_result_paragraph");
 const input_field = document.getElementById("input_field");
 const type_button = document.getElementById("toggle_btn");
+const load_more_button = document.getElementById("load_more_btn");
 
 let ul = document.createElement("ul");
 search_result_paragraph.appendChild(ul);
 
-async function lancerRecherche() {
+let pageActuelle = 1;
+
+async function lancerRecherche(nouvelleRecherche = true) {
     const inputValue = input_field.value.trim();
-    ul.innerHTML = '';
+
+    if (nouvelleRecherche) {
+        pageActuelle = 1;
+        ul.innerHTML = '';
+        load_more_button.style.display = "none";
+    }
 
     if (inputValue.length < 3) return;
 
     let type = (type_button.ariaPressed === "true") ? "movie" : "series";
 
-    const resultat = await recupererFilm(inputValue, type);
-    ul.innerHTML = '';
+    const resultat = await recupererFilm(inputValue, type, pageActuelle);
+
+    if (input_field.value.trim() !== inputValue) return;
+
+    if (nouvelleRecherche) {
+        ul.innerHTML = '';
+    }
 
     integrer_films(resultat.films, null, ul);
+
+    if (pageActuelle * 10 < resultat.totalResults) {
+        load_more_button.style.display = "inline-block";
+    } else {
+        load_more_button.style.display = "none";
+    }
 }
 
 input_field.addEventListener("input", function() {
-    lancerRecherche();
+    lancerRecherche(true);
 });
 
 type_button.addEventListener("click", function() {
@@ -38,5 +57,10 @@ type_button.addEventListener("click", function() {
         input_field.placeholder = "Type the name of a film";
     }
 
-    lancerRecherche();
+    lancerRecherche(true);
+});
+
+load_more_button.addEventListener("click", function() {
+    pageActuelle++;
+    lancerRecherche(false);
 });
