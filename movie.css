@@ -1,0 +1,107 @@
+/* Fiche film : présentation cinématographique */
+
+:root {
+    color-scheme: dark;
+    --fond: #0d0f13;
+    --carte: #1b2028;
+    --texte: #f3f1ed;
+    --secondaire: #a7abb4;
+    --accent: #dca66c;
+    --bordure: #2b323d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 7% 70px;
+    color: var(--texte);
+    background: radial-gradient(ellipse at 50% 0%, #6b4c3030, transparent 42%), var(--fond);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+body > h1 {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 12px 0 22px;
+    border-bottom: 1px solid var(--bordure);
+    font-size: .95rem;
+    font-weight: 400;
+}
+
+body > h1 a {
+    color: var(--secondaire);
+    text-decoration: none;
+}
+
+body > h1 a::before {
+    content: "←"; margin-right: 9px; color: var(--accent); font-size: 1.25rem;
+}
+
+
+body > h1 a:hover {
+    color: var(--accent);
+}
+
+#details_film {
+    max-width: 1000px;
+    margin: 42px auto 0;
+    padding: clamp(22px, 4vw, 42px);
+    border: 1px solid var(--bordure);
+    border-radius: 16px;
+    background: linear-gradient(145deg, var(--carte), #14171d);
+    box-shadow: 0 22px 65px #00000035;
+}
+
+#details_film h1 {
+    margin: 0 0 28px;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.2;
+    letter-spacing: -.045em;
+}
+
+#details_film > img {
+    display: block;
+    width: min(100%, 290px);
+    max-height: 430px;
+    margin: 0 auto 30px;
+    border-radius: 9px;
+    object-fit: contain;
+    box-shadow: 0 14px 35px #0008;
+}
+
+#details_film p {
+    color: var(--secondaire); line-height: 1.8;
+}
+
+#details_film p:last-child {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--bordure);
+    color: #dedbd5;
+    font-size: 1.02rem;
+}
+
+#details_film h3 {
+    margin: 28px 0 10px; color: var(--accent);
+}
+
+#details_film ul {
+    padding-left: 20px; color: var(--secondaire);
+}
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 22px 5% 45px;
+    }
+
+    #details_film {
+        margin-top: 28px;
+    }
+
+}
